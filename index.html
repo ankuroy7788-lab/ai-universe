@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Universe - All AI in One Place</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:#090d18;color:#fff;
+  font-family:Arial,sans-serif;
+  min-height:100vh;
+}
+header{
+  padding:20px;display:flex;
+  justify-content:space-between;align-items:center;
+  border-bottom:1px solid #222b40;
+}
+.logo{font-size:23px;font-weight:bold;color:#8b7cff}
+.logo span{color:#fff}
+.status{font-size:12px;color:#45dcaa}
+main{max-width:1050px;margin:auto;padding:25px 18px}
+.hero{text-align:center;padding:35px 0}
+.hero h1{font-size:35px;margin-bottom:12px}
+.hero h1 span{color:#9b8aff}
+.hero p{color:#a5aec2;line-height:1.6}
+.search{
+  margin:25px auto;max-width:600px;
+  display:flex;gap:8px;
+}
+input{
+  flex:1;min-width:0;padding:15px;
+  border-radius:12px;border:1px solid #303b55;
+  background:#151c2d;color:white;font-size:15px;
+}
+button{
+  border:0;border-radius:10px;padding:13px 18px;
+  background:#7563ef;color:white;
+  font-weight:bold;cursor:pointer;
+}
+h2{font-size:21px;margin:25px 0 16px}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+}
+.tool{
+  padding:20px;background:#131b2c;
+  border:1px solid #29344c;border-radius:16px;
+  cursor:pointer;transition:.2s;
+}
+.tool:hover{border-color:#9383ff;transform:translateY(-3px)}
+.tool .emoji{font-size:30px}
+.tool h3{margin:12px 0 7px}
+.tool p{color:#a5aec2;font-size:13px;line-height:1.5}
+.tag{
+  display:inline-block;margin-top:12px;
+  color:#8fdfc2;font-size:11px;
+}
+.panel{
+  margin-top:28px;padding:20px;
+  border-radius:16px;background:#131b2c;
+  border:1px solid #29344c;
+}
+.panel p{color:#a5aec2;line-height:1.6;font-size:14px}
+footer{text-align:center;color:#71809a;padding:30px;font-size:12px}
+#message{margin-top:15px;color:#8fdfc2;font-size:13px}
+@media(min-width:650px){
+ .grid{grid-template-columns:repeat(4,1fr)}
+ .hero h1{font-size:48px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">✦ AI <span>UNIVERSE</span></div>
+ <div class="status">● Platform Preview</div>
+</header>
+
+<main>
+ <section class="hero">
+  <h1>One Platform.<br><span>Infinite AI Possibilities.</span></h1>
+  <p>Discover multiple AI tools in one place.<br>
+  Your intelligent AI workspace starts here.</p>
+  <div class="search">
+   <input id="search" placeholder="Search AI tools...">
+   <button onclick="searchTools()">Search</button>
+  </div>
+ </section>
+
+ <h2>Explore AI Tools ✨</h2>
+
+ <section class="grid" id="tools">
+  <div class="tool" data-name="chat" onclick="choose('AI Chat')">
+   <div class="emoji">💬</div>
+   <h3>AI Chat</h3>
+   <p>Ask questions and get intelligent answers.</p>
+   <span class="tag">Multiple AI Models</span>
+  </div>
+
+  <div class="tool" data-name="image" onclick="choose('AI Image Generator')">
+   <div class="emoji">🎨</div>
+   <h3>AI Image</h3>
+   <p>Create amazing images from text prompts.</p>
+   <span class="tag">Image Generation</span>
+  </div>
+
+  <div class="tool" data-name="video" onclick="choose('AI Video Generator')">
+   <div class="emoji">🎬</div>
+   <h3>AI Video</h3>
+   <p>Turn your ideas into AI videos.</p>
+   <span class="tag">Video Generation</span>
+  </div>
+
+  <div class="tool" data-name="voice" onclick="choose('AI Voice Generator')">
+   <div class="emoji">🎙️</div>
+   <h3>AI Voice</h3>
+   <p>Explore AI voice and speech tools.</p>
+   <span class="tag">Voice Generation</span>
+  </div>
+ </section>
+
+ <section class="panel">
+  <h2>⚡ Smart AI Router</h2>
+  <p>Our planned intelligent routing system will select an available AI provider and support automatic fallback when a provider reaches its usage limit or becomes unavailable.</p>
+  <p id="message">Backend connection: Not configured yet.</p>
+ </section>
+
+ <section class="panel">
+  <h2>🌐 All Your AI in One Place</h2>
+  <p>One workspace for chatting, creating images, generating videos and working with voice AI.</p>
+ </section>
+</main>
+
+<footer>© 2026 AI Universe | All AI in One Place</footer>
+
+<script>
+function choose(name){
+ document.getElementById("message").textContent =
+ name + " selected. API connection will be added in the next stage.";
+}
+function searchTools(){
+ const q=document.getElementById("search").value.toLowerCase();
+ document.querySelectorAll(".tool").forEach(card=>{
+ card.style.display=card.dataset.name.includes(q)?"block":"none";
+ });
+}
+</script>
+</body>
+</html>
